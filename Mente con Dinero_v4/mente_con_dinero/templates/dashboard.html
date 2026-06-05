@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Hola, {{ user.username }}</h2>
+<p><strong>Nivel:</strong> {{ progress.level }}</p>
+<p><strong>Progreso:</strong> {{ progress.percent }}%</p>
+<div class="progress-bar">
+    <div class="progress-fill" style="width: {{ progress.percent }}%;">{{ progress.percent }}%</div>
+</div>
+
+<h2>Módulos</h2>
+{% for m in modules %}
+<div class="module-card">
+    <strong>{{ m.title }}</strong><br>
+    <a href="{{ url_for('module_view', module_id=m.id) }}">Ver módulo</a>
+    <a href="{{ url_for('quiz', module_id=m.id) }}">Hacer quiz</a>
+    {% if m.id in progress.completed_modules %}<span class="correct">✓ Completado</span>{% endif %}
+    {% if m.id in progress.passed_quizzes %}<span class="correct">✓ Quiz aprobado</span>{% endif %}
+</div>
+{% endfor %}
+
+<h2>Herramientas</h2>
+<p>
+    <a class="btn" href="{{ url_for('calculator') }}">Calculadora de interés compuesto</a>
+    <a class="btn" href="{{ url_for('chat') }}">Chatbot</a>
+</p>
+{% endblock %}

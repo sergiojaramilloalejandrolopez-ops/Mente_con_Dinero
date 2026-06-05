@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Chatbot</h2>
+<div class="chat-box">
+    {% if not history %}
+        <p>Hola, pregúntame sobre ahorro, presupuesto, inversión, deudas o cómo usar la página.</p>
+    {% endif %}
+    {% for m in history %}
+        <div class="chat-msg {% if m.role == 'user' %}chat-user{% else %}chat-bot{% endif %}">
+            <strong>{{ 'Tú' if m.role == 'user' else 'Bot' }}:</strong> {{ m.content }}
+        </div>
+    {% endfor %}
+</div>
+<form method="post">
+    <input type="text" name="message" placeholder="Escribe tu pregunta..." required autofocus>
+    <button type="submit">Enviar</button>
+    <a class="btn btn-secondary" href="{{ url_for('chat_clear') }}">Limpiar</a>
+</form>
+{% endblock %}

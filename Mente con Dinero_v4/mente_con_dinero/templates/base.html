@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Mente Con Dinero</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+    <h1>Mente Con Dinero</h1>
+    <nav>
+        {% if session.user_id %}
+            <a href="{{ url_for('dashboard') }}">Inicio</a>
+            <a href="{{ url_for('calculator') }}">Calculadora</a>
+            <a href="{{ url_for('chat') }}">Chatbot</a>
+            <a href="{{ url_for('instrucciones') }}">Instrucciones</a>
+            <a href="{{ url_for('logout') }}">Salir ({{ session.username }})</a>
+        {% else %}
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}">Registro</a>
+            <a href="{{ url_for('instrucciones') }}">Instrucciones</a>
+        {% endif %}
+    </nav>
+</header>
+<main>
+    {% with messages = get_flashed_messages() %}
+        {% for m in messages %}<div class="flash">{{ m }}</div>{% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+</main>
+
+<aside class="qr-fixed" title="Escanea para abrir las instrucciones">
+    <div class="qr-fixed-title">Instrucciones</div>
+    <a href="{{ url_for('instrucciones') }}">
+        <img src="{{ url_for('static', filename='qr_instrucciones.png') }}" alt="Código QR de instrucciones">
+    </a>
+    <div class="qr-fixed-caption">Escanea o haz clic</div>
+</aside>
+</body>
+</html>

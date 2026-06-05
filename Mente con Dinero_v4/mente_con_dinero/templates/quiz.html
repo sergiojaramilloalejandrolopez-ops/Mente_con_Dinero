@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Quiz - {{ module.title }}</h2>
+
+{% if result %}
+    <div class="result-box">
+        <strong>Resultado:</strong> {{ result.score }} / {{ result.total }}
+        ({{ ((result.score / result.total) * 100) | round(0, 'floor') | int }}%)
+    </div>
+    {% for d in result.details %}
+        <div class="quiz-question">
+            <p><strong>{{ loop.index }}. {{ d.q }}</strong></p>
+            {% for opt in d.options %}
+                <p>
+                    {{ opt }}
+                    {% if loop.index0 == d.answer %}<span class="correct">(correcta)</span>{% endif %}
+                    {% if loop.index0 == d.given and d.given != d.answer %}<span class="wrong">(tu respuesta)</span>{% endif %}
+                </p>
+            {% endfor %}
+        </div>
+    {% endfor %}
+    <p>
+        <a class="btn" href="{{ url_for('quiz', module_id=module.id) }}">Intentar de nuevo</a>
+        <a class="btn btn-secondary" href="{{ url_for('dashboard') }}">Volver al inicio</a>
+    </p>
+{% else %}
+    <form method="post">
+        {% for q in module.quiz %}
+            {% set qi = loop.index0 %}
+            <div class="quiz-question">
+                <p><strong>{{ loop.index }}. {{ q.q }}</strong></p>
+                {% for opt in q.options %}
+                    <label>
+                        <input type="radio" name="q{{ qi }}" value="{{ loop.index0 }}" required>
+                        {{ opt }}
+                    </label>
+                {% endfor %}
+            </div>
+        {% endfor %}
+        <button type="submit">Enviar respuestas</button>
+    </form>
+{% endif %}
+{% endblock %}

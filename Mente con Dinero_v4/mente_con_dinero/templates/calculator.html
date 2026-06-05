@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Calculadora de interés compuesto</h2>
+<p>Fórmula: Monto final = Monto inicial × (1 + tasa)<sup>años</sup></p>
+
+<form method="post">
+    <label>Monto inicial</label>
+    <input type="text" inputmode="decimal" name="principal" value="{{ form.principal }}" placeholder="Ej: 1.000.000" required>
+    <label>Tasa de interés anual (%)</label>
+    <input type="text" inputmode="decimal" name="rate" value="{{ form.rate }}" placeholder="Ej: 10 o 10,5" required>
+    <label>Años</label>
+    <input type="text" inputmode="decimal" name="years" value="{{ form.years }}" placeholder="Ej: 5" required>
+    <button type="submit">Calcular</button>
+</form>
+<p style="font-size:0.9em;color:#666;">Puedes escribir los números con puntos o comas (ej: 1.000.000 o 1,000,000).</p>
+
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+
+{% if result %}
+<div class="result-box">
+    <p><strong>Monto inicial:</strong> {{ result.principal }}</p>
+    <p><strong>Tasa anual:</strong> {{ result.rate }}%</p>
+    <p><strong>Años:</strong> {{ result.years }}</p>
+    <hr>
+    <p><strong>Monto final:</strong> {{ result.final }}</p>
+    <p><strong>Ganancia total:</strong> {{ result.gain }}</p>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Instrucciones</h2>
+<p>Escanea el código QR con tu celular para abrir el Manual de Usuario, o descárgalo directamente.</p>
+
+<div style="text-align:center; margin: 20px 0;">
+    <img src="{{ url_for('static', filename='qr_instrucciones.png') }}"
+         alt="Código QR del Manual de Usuario"
+         style="max-width: 320px; width: 100%; height: auto; border: 1px solid #ddd; padding: 10px; background: #fff;">
+</div>
+
+<p style="text-align:center;">
+    <a href="{{ url_for('static', filename='instrucciones.pdf') }}" target="_blank">
+        Descargar PDF del Manual
+    </a>
+</p>
+{% endblock %}

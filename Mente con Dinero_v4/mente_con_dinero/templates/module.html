@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ module.title }}</h2>
+{% for p in module.content %}
+    <p>{{ p }}</p>
+{% endfor %}
+
+<form method="post">
+    <button type="submit">Marcar como completado</button>
+</form>
+
+<p style="margin-top:16px;">
+    <a class="btn" href="{{ url_for('quiz', module_id=module.id) }}">Hacer el quiz</a>
+    <a class="btn btn-secondary" href="{{ url_for('dashboard') }}">Volver al inicio</a>
+</p>
+{% endblock %}

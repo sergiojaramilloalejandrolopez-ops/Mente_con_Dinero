@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Crear cuenta</h2>
+<form method="post">
+    <label>Usuario (mín. 3 caracteres)</label>
+    <input type="text" name="username" required>
+    <label>Contraseña (mín. 4 caracteres)</label>
+    <input type="password" name="password" required>
+    <button type="submit">Registrarme</button>
+</form>
+<p>¿Ya tienes cuenta? <a href="{{ url_for('login') }}">Inicia sesión</a></p>
+{% endblock %}
